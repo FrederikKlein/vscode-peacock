@@ -14,11 +14,19 @@ export const defaultAmountToDarkenLighten = 10;
 
 export const defaultSaturation = 0.5;
 
+// Amounts (0-100) used by the "idle" command to turn a color into a
+// muddy, dark version of itself: wash out the saturation, then darken it.
+export const defaultMuddyDesaturateAmount = 40;
+export const defaultMuddyDarkenAmount = 25;
+
 export const azureBlue = '#007fff';
 export const peacockGreen = '#42b883';
 
 export const peacockMementos = {
   favoritesVersion: `${extensionShortName}.favoritesVersion`,
+  // The active (non-idle) color for the current workspace, so "activate"
+  // can restore it after "idle" has dimmed the workspace.
+  activeBaseColor: `${extensionShortName}.activeBaseColor`,
 };
 
 export const timeout = async (ms = 200) => new Promise(resolve => setTimeout(resolve, ms));

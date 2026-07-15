@@ -16,6 +16,23 @@ async function saveGlobalMemento(mementoName: string, value: any) {
   }
 }
 
+async function saveWorkspaceMemento(mementoName: string, value: any) {
+  if (mementoName) {
+    Logger.info(
+      `${extensionShortName}: Saving the workspaceState ${mementoName} memento with value ${value}`,
+    );
+    await State.extensionContext.workspaceState.update(mementoName, value);
+  }
+}
+
+export async function saveActiveBaseColorWorkspaceMemento(color: string | undefined) {
+  await saveWorkspaceMemento(peacockMementos.activeBaseColor, color);
+}
+
+export function getActiveBaseColorWorkspaceMemento() {
+  return State.extensionContext.workspaceState.get<string>(peacockMementos.activeBaseColor, '');
+}
+
 export async function saveFavoritesVersionGlobalMemento(version: string) {
   saveGlobalMemento(peacockMementos.favoritesVersion, version);
 }
@@ -44,6 +61,13 @@ export function getMementos() {
     name: peacockMementos.favoritesVersion,
     type: 'globalState',
     value: ec.globalState.get(peacockMementos.favoritesVersion),
+  });
+
+  // Workspace
+  mementos.push({
+    name: peacockMementos.activeBaseColor,
+    type: 'workspaceState',
+    value: ec.workspaceState.get(peacockMementos.activeBaseColor),
   });
 
   return mementos;

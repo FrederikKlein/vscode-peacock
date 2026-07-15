@@ -44,6 +44,12 @@ export enum Commands {
   saveColorToFavorites = 'peacock.saveColorToFavorites',
   showAndCopyCurrentColor = 'peacock.showAndCopyCurrentColor',
   showDocumentation = 'peacock.docs',
+  // "Colour" workflow commands (surfaced in the command palette under the "Colour" category)
+  colorToSecondary = 'peacock.second',
+  colorToTertiary = 'peacock.third',
+  colorToFourth = 'peacock.fourth',
+  idle = 'peacock.idle',
+  activate = 'peacock.activate',
 }
 
 export enum ElementNames {

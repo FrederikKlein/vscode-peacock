@@ -39,74 +39,34 @@
   "contributes": {
     "commands": [
       {
-        "command": "peacock.docs",
-        "title": "Open the Documentation",
-        "category": "Peacock"
+        "command": "peacock.second",
+        "title": "Second",
+        "category": "Colour"
+      },
+      {
+        "command": "peacock.third",
+        "title": "Third",
+        "category": "Colour"
+      },
+      {
+        "command": "peacock.fourth",
+        "title": "Fourth",
+        "category": "Colour"
+      },
+      {
+        "command": "peacock.idle",
+        "title": "Idle",
+        "category": "Colour"
+      },
+      {
+        "command": "peacock.activate",
+        "title": "Activate",
+        "category": "Colour"
       },
       {
         "command": "peacock.resetWorkspaceColors",
         "title": "Reset Workspace Colors",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.removeAllColors",
-        "title": "Remove All Global and Workspace Colors",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.saveColorToFavorites",
-        "title": "Save Current Color to Favorites",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.enterColor",
-        "title": "Enter a Color",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.changeColorToPeacockGreen",
-        "title": "Color to Peacock Green",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.addRecommendedFavorites",
-        "title": "Add the Recommended Favorites",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.changeColorToRandom",
-        "title": "Surprise Me with a Random Color",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.changeColorToFavorite",
-        "title": "Change to a Favorite Color",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.darken",
-        "title": "Darken",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.lighten",
-        "title": "Lighten",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.showAndCopyCurrentColor",
-        "title": "Copy the Current Color to the Clipboard",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.changeColorOfLiveShareHost",
-        "title": "Change Live Share Color (Host)",
-        "category": "Peacock"
-      },
-      {
-        "command": "peacock.changeColorOfLiveShareGuest",
-        "title": "Change Live Share Color (Guest)",
-        "category": "Peacock"
+        "category": "Colour"
       }
     ],
     "keybindings": [
@@ -122,58 +82,27 @@
     "menus": {
       "commandPalette": [
         {
-          "command": "peacock.docs"
+          "command": "peacock.second",
+          "when": "workspaceFolderCount != 0"
         },
         {
-          "command": "peacock.changeColorOfLiveShareHost",
-          "when": "workspaceFolderCount != 0 && peacock:liveshare == true"
+          "command": "peacock.third",
+          "when": "workspaceFolderCount != 0"
         },
         {
-          "command": "peacock.changeColorOfLiveShareGuest",
-          "when": "workspaceFolderCount != 0 && peacock:liveshare == true"
+          "command": "peacock.fourth",
+          "when": "workspaceFolderCount != 0"
+        },
+        {
+          "command": "peacock.idle",
+          "when": "workspaceFolderCount != 0"
+        },
+        {
+          "command": "peacock.activate",
+          "when": "workspaceFolderCount != 0"
         },
         {
           "command": "peacock.resetWorkspaceColors",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.removeAllColors",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.saveColorToFavorites",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.enterColor",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.changeColorToPeacockGreen",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.addRecommendedFavorites",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.changeColorToRandom",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.changeColorToFavorite",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.darken",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.lighten",
-          "when": "workspaceFolderCount != 0"
-        },
-        {
-          "command": "peacock.showAndCopyCurrentColor",
           "when": "workspaceFolderCount != 0"
         }
       ]

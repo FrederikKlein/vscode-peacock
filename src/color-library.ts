@@ -1,4 +1,8 @@
-import * as tinycolor from 'tinycolor2';
+// tinycolor2 uses `export = tinycolor` (CommonJS). Use `import = require` so the
+// import stays callable under every TypeScript version (the project builds with
+// 3.9, but modern editors use newer TS that rejects calling an `import * as`
+// namespace of an `export =` module).
+import tinycolor = require('tinycolor2');
 
 import {
   ColorAdjustment,
@@ -8,6 +12,8 @@ import {
   ColorAdjustmentOptions,
   defaultAmountToDarkenLighten,
   defaultSaturation,
+  defaultMuddyDesaturateAmount,
+  defaultMuddyDarkenAmount,
 } from './models';
 import {
   getColorCustomizationConfigFromWorkspace,
@@ -129,6 +135,17 @@ export function getLightenedColorHex(color = '', amount = defaultAmountToDarkenL
 
 export function getDarkenedColorHex(color: string, amount = defaultAmountToDarkenLighten) {
   return formatHex(tinycolor(color).darken(amount));
+}
+
+export function getMuddyDarkColorHex(
+  color = '',
+  desaturateAmount = defaultMuddyDesaturateAmount,
+  darkenAmount = defaultMuddyDarkenAmount,
+) {
+  // Wash out the color (muddy) and then darken it, giving a dimmed
+  // "this window is idle" appearance that can be reversed by re-applying
+  // the original color.
+  return formatHex(tinycolor(color).desaturate(desaturateAmount).darken(darkenAmount));
 }
 
 export function getRandomColorHex() {

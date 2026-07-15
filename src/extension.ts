@@ -22,6 +22,11 @@ import {
   showAndCopyCurrentColorHandler,
   removeAllPeacockColorsHandler,
   showDocumentationHandler,
+  changeColorToSecondaryHandler,
+  changeColorToTertiaryHandler,
+  changeColorToFourthHandler,
+  idleHandler,
+  activateHandler,
 } from './commands';
 import {
   checkIfPeacockSettingsChanged,
@@ -110,6 +115,13 @@ function registerCommands() {
   commands.registerCommand(Commands.darken, darkenHandler);
   commands.registerCommand(Commands.lighten, lightenHandler);
   commands.registerCommand(Commands.showAndCopyCurrentColor, showAndCopyCurrentColorHandler);
+
+  // "Colour" workflow commands
+  commands.registerCommand(Commands.colorToSecondary, changeColorToSecondaryHandler);
+  commands.registerCommand(Commands.colorToTertiary, changeColorToTertiaryHandler);
+  commands.registerCommand(Commands.colorToFourth, changeColorToFourthHandler);
+  commands.registerCommand(Commands.idle, idleHandler);
+  commands.registerCommand(Commands.activate, activateHandler);
 }
 
 export function deactivate() {

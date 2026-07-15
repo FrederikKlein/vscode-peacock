@@ -3,6 +3,7 @@ import {
   getRandomColorHex,
   getDarkenedColorHex,
   getLightenedColorHex,
+  getMuddyDarkColorHex,
 } from './color-library';
 import { applyColor, unapplyColors, updateColorSetting } from './apply-color';
 import { State, peacockGreen, docsUri } from './models';
@@ -17,11 +18,16 @@ import {
   updatePeacockRemoteColor,
   updatePeacockRemoteColorInUserSettings,
   updatePeacockColorInUserSettings,
+  getFavoriteColors,
 } from './configuration';
 import { promptForColor, promptForFavoriteColor, promptForFavoriteColorName } from './inputs';
 
 import { resetLiveSharePreviousColors } from './live-share';
 import { notify } from './notification';
+import {
+  saveActiveBaseColorWorkspaceMemento,
+  getActiveBaseColorWorkspaceMemento,
+} from './mementos';
 import * as vscode from 'vscode';
 
 export async function removeAllPeacockColorsHandler() {
@@ -158,5 +164,78 @@ export async function showAndCopyCurrentColorHandler() {
     : 'There is no Peacock color set at this time.';
   vscode.env.clipboard.writeText(color);
   notify(msg, true);
+  return State.extensionContext;
+}
+
+async function applyFavoriteByName(names: string[]) {
+  // Find a favorite whose name matches any of the accepted names (case-insensitive).
+  const { values: favorites } = getFavoriteColors();
+  const wanted = names.map(n => n.toLowerCase());
+  const favorite = favorites.find(f => wanted.includes(f.name.trim().toLowerCase()));
+
+  if (!favorite) {
+    notify(
+      `No favorite color named "${names[0]}" was found. Add one to your "peacock.favoriteColors" setting.`,
+      true,
+    );
+    return;
+  }
+
+  await applyColor(favorite.value);
+  await updateColorSetting(favorite.value);
+  // Remember this as the active (non-idle) color so "activate" can restore it later.
+  await saveActiveBaseColorWorkspaceMemento(favorite.value);
+}
+
+export async function changeColorToSecondaryHandler() {
+  await applyFavoriteByName(['Secondary', 'Second']);
+  return State.extensionContext;
+}
+
+export async function changeColorToTertiaryHandler() {
+  await applyFavoriteByName(['Tertiary', 'Third']);
+  return State.extensionContext;
+}
+
+export async function changeColorToFourthHandler() {
+  await applyFavoriteByName(['Fourth', 'Quaternary']);
+  return State.extensionContext;
+}
+
+export async function idleHandler() {
+  // Derive the muddy color from the stored active (non-idle) base color so that
+  // running "idle" repeatedly does not keep darkening an already-dimmed color.
+  let baseColor = getActiveBaseColorWorkspaceMemento();
+  if (!baseColor) {
+    // Nothing has been selected yet in this workspace: capture whatever color is
+    // currently applied so that "activate" has something to restore to.
+    baseColor = getEnvironmentAwareColor();
+    if (baseColor) {
+      await saveActiveBaseColorWorkspaceMemento(baseColor);
+    }
+  }
+
+  if (!baseColor) {
+    notify('There is no color set to make idle.', true);
+    return State.extensionContext;
+  }
+
+  const muddyColor = getMuddyDarkColorHex(baseColor);
+  await applyColor(muddyColor);
+  await updateColorSetting(muddyColor);
+  return State.extensionContext;
+}
+
+export async function activateHandler() {
+  const baseColor = getActiveBaseColorWorkspaceMemento();
+  if (!baseColor) {
+    notify(
+      'There is no active color to restore. Run Colour: Second, Third, or Fourth first.',
+      true,
+    );
+    return State.extensionContext;
+  }
+  await applyColor(baseColor);
+  await updateColorSetting(baseColor);
   return State.extensionContext;
 }
