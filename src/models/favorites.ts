@@ -1,4 +1,10 @@
 export const starterSetOfFavorites = [
+  // Named for the "Colour: Second/Third/Fourth" commands, which look up
+  // favorites by these exact names. Keep the names in sync with
+  // applyFavoriteByName in commands.ts.
+  { name: 'Secondary', value: '#e65100' },
+  { name: 'Tertiary', value: '#007fff' },
+  { name: 'Fourth', value: '#42b883' },
   { name: 'Angular Red', value: '#dd0531' },
   { name: 'Azure Blue', value: '#007fff' },
   { name: 'JavaScript Yellow', value: '#f9e64f' },
