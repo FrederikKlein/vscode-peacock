@@ -5,7 +5,7 @@ export const starterSetOfFavorites = [
   { name: 'Secondary', value: '#e65100' },
   { name: 'Tertiary', value: '#007fff' },
   { name: 'Fourth', value: '#42b883' },
-  { name: 'Fifth', value: '#800020' },
+  { name: 'Fifth', value: '#be0432' },
   { name: 'Angular Red', value: '#dd0531' },
   { name: 'Azure Blue', value: '#007fff' },
   { name: 'JavaScript Yellow', value: '#f9e64f' },

@@ -17,7 +17,7 @@ suite('Colour commands', () => {
   test('starter favorites include a burgundy "Fifth" color', () => {
     const fifth = starterSetOfFavorites.find(f => f.name === 'Fifth');
     assert.ok(fifth);
-    assert.strictEqual(fifth!.value, '#800020');
+    assert.strictEqual(fifth!.value, '#be0432');
   });
 
   test('Fifth applies the favorite named "Fifth"', async () => {
