@@ -2,7 +2,7 @@
   "name": "Peacockier",
   "displayName": "Peacockier",
   "description": "Subtly change the workspace color of your workspace. Ideal when you have multiple VS Code instances and you want to quickly identify which is which.",
-  "version": "4.2.6",
+  "version": "4.2.7",
   "publisher": "FrederikKlein",
   "license": "SEE LICENSE IN LICENSE.md",
   "repository": {
@@ -231,7 +231,7 @@
             },
             {
               "name": "Fifth",
-              "value": "#800020"
+              "value": "#be0432"
             },
             {
               "name": "Angular Red",

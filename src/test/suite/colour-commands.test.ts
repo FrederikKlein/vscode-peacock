@@ -22,7 +22,7 @@ suite('Colour commands', () => {
 
   test('Fifth applies the favorite named "Fifth"', async () => {
     await executeCommand(Commands.colorToFifth);
-    assert.strictEqual(getEnvironmentAwareColor(), '#800020');
+    assert.strictEqual(getEnvironmentAwareColor(), '#be0432');
   });
 
   test('Fifth also accepts a favorite named "Quinary"', async () => {
@@ -34,9 +34,9 @@ suite('Colour commands', () => {
   test('Activate restores Fifth after Idle', async () => {
     await executeCommand(Commands.colorToFifth);
     await executeCommand(Commands.idle);
-    assert.notStrictEqual(getEnvironmentAwareColor(), '#800020');
+    assert.notStrictEqual(getEnvironmentAwareColor(), '#be0432');
 
     await executeCommand(Commands.activate);
-    assert.strictEqual(getEnvironmentAwareColor(), '#800020');
+    assert.strictEqual(getEnvironmentAwareColor(), '#be0432');
   });
 });
