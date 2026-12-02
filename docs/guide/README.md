@@ -47,7 +47,7 @@ Commands can be found in the command palette. Look for commands beginning with "
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | peacock.affectActivityBar           | Specifies whether Peacock should affect the activity bar                                                            |
 | peacock.affectStatusBar             | Specifies whether Peacock should affect the status bar                                                              |
-| peacock.affectDebuggingStatusBar    | Specifies whether Peacock should affect the status bar while debugging. Defaults to false.                          |
+| peacock.affectDebuggingStatusBar    | Specifies whether Peacock should affect the status bar while debugging or running an app, using a more vibrant version of the Peacock color. Defaults to true. |
 | peacock.affectTitleBar              | Specifies whether Peacock should affect the title bar (see [title bar coloring](#title-bar-coloring))               |
 | peacock.affectEditorGroupBorder     | Specifies whether Peacock should affect the editorGroup border. Defaults to false.                                  |
 | peacock.affectPanelBorder           | Specifies whether Peacock should affect the panel border. Defaults to false.                                        |

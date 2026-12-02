@@ -2,6 +2,11 @@
 
 All notable changes to the code will be documented in this file.
 
+## Unreleased
+
+- The status bar while debugging/running an app is now a more vibrant version of the Peacock color (same hue, more saturated) instead of its complement
+- **Affect Debugging Status Bar** now defaults to **true**, so the status bar no longer falls back to VS Code's default orange while an app is running
+
 ## 4.2.5
 
 ### Docs & Infrastructure

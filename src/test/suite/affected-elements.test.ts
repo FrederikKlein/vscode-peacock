@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import * as sinon from 'sinon';
 import * as assert from 'assert';
+import tinycolor = require('tinycolor2');
 import {
   IPeacockSettings,
   IPeacockAffectedElementSettings,
@@ -406,17 +407,34 @@ suite('Affected elements', () => {
       await updateAffectedElements(allAffectedElements);
     });
 
-    test('sets debugging background color to a complement of the activity bar color', async () => {
+    test('sets debugging background color to a more vibrant version of the status bar color', async () => {
       await updateAffectedElements({
+        statusBar: true,
         debuggingStatusBar: true,
       } as IPeacockAffectedElementSettings);
 
       await executeCommand(Commands.changeColorToPeacockGreen);
       const config = getColorCustomizationConfig();
-      const statusBackgroundHex = config[ColorSettings.statusBar_debuggingBackground];
-      const activityBackgroundHex = config[ColorSettings.activityBar_background];
-      assert.ok(statusBackgroundHex != activityBackgroundHex);
-      assert.ok(statusBackgroundHex === getColorComplementHex(activityBackgroundHex));
+      const debuggingHex = config[ColorSettings.statusBar_debuggingBackground];
+      const statusBarHex = config[ColorSettings.statusBar_background];
+      assert.ok(debuggingHex !== statusBarHex);
+      assert.ok(debuggingHex !== getColorComplementHex(statusBarHex));
+
+      const debugging = tinycolor(debuggingHex).toHsl();
+      const statusBar = tinycolor(statusBarHex).toHsl();
+      assert.ok(Math.abs(debugging.h - statusBar.h) < 2, 'keeps the same hue');
+      assert.ok(debugging.s > statusBar.s, 'is more saturated');
+
+      await updateAffectedElements(allAffectedElements);
+    });
+
+    test('debugging status bar is affected by default', async () => {
+      // allAffectedElements leaves debuggingStatusBar unset, i.e. the default
+      await updateAffectedElements(allAffectedElements);
+
+      await executeCommand(Commands.changeColorToPeacockGreen);
+      const config = getColorCustomizationConfig();
+      assert.ok(config[ColorSettings.statusBar_debuggingBackground]);
     });
   });
 

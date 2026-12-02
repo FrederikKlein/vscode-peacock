@@ -14,6 +14,9 @@ import {
   defaultSaturation,
   defaultMuddyDesaturateAmount,
   defaultMuddyDarkenAmount,
+  defaultVibrantSaturateAmount,
+  defaultVibrantLightnessAmount,
+  vibrantLightnessThreshold,
 } from './models';
 import {
   getColorCustomizationConfigFromWorkspace,
@@ -113,8 +116,23 @@ export function getBadgeBackgroundColorHex(backgroundColor = '') {
   return getReadableAccentColorHex(backgroundColor, ReadabilityRatios.UserInterfaceLow);
 }
 
-export function getDebuggingBackgroundColorHex(backgroundColor = '') {
-  return formatHex(tinycolor(backgroundColor).complement());
+export function getDebuggingBackgroundColorHex(
+  backgroundColor = '',
+  saturateAmount = defaultVibrantSaturateAmount,
+  lightnessAmount = defaultVibrantLightnessAmount,
+) {
+  // A more vibrant version of the same hue, so the status bar visibly changes
+  // while an app is running/debugging without switching to a different color.
+  // Saturate it, then lighten it (or darken it, if it's already light).
+  const color = tinycolor(backgroundColor);
+  const { s, l } = color.toHsl();
+  // Saturating a gray would tint it red (its hue is 0), so leave grays alone.
+  const vibrant = s > 0 ? color.saturate(saturateAmount) : color;
+  const adjusted =
+    l < vibrantLightnessThreshold
+      ? vibrant.lighten(lightnessAmount)
+      : vibrant.darken(lightnessAmount);
+  return formatHex(adjusted);
 }
 
 export function getAdjustedColorHex(color = '', adjustment: ColorAdjustment) {

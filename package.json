@@ -150,8 +150,8 @@
         },
         "peacock.affectDebuggingStatusBar": {
           "type": "boolean",
-          "default": false,
-          "description": "Specifies whether Peacock should affect the status bar while debugging."
+          "default": true,
+          "description": "Specifies whether Peacock should affect the status bar while debugging (or running an app). Uses a more vibrant version of the Peacock color."
         },
         "peacock.affectStatusBar": {
           "type": "boolean",

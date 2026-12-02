@@ -19,6 +19,13 @@ export const defaultSaturation = 0.5;
 export const defaultMuddyDesaturateAmount = 40;
 export const defaultMuddyDarkenAmount = 25;
 
+// Amounts (0-100) used to turn a color into a more vibrant version of itself
+// for the status bar while an app is running/debugging.
+export const defaultVibrantSaturateAmount = 30;
+export const defaultVibrantLightnessAmount = 10;
+// Colors with an HSL lightness (0-1) below this are lightened, others darkened.
+export const vibrantLightnessThreshold = 0.6;
+
 export const azureBlue = '#007fff';
 export const peacockGreen = '#42b883';
 
