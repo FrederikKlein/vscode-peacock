@@ -25,6 +25,7 @@ import {
   changeColorToSecondaryHandler,
   changeColorToTertiaryHandler,
   changeColorToFourthHandler,
+  changeColorToFifthHandler,
   idleHandler,
   activateHandler,
 } from './commands';
@@ -120,6 +121,7 @@ function registerCommands() {
   commands.registerCommand(Commands.colorToSecondary, changeColorToSecondaryHandler);
   commands.registerCommand(Commands.colorToTertiary, changeColorToTertiaryHandler);
   commands.registerCommand(Commands.colorToFourth, changeColorToFourthHandler);
+  commands.registerCommand(Commands.colorToFifth, changeColorToFifthHandler);
   commands.registerCommand(Commands.idle, idleHandler);
   commands.registerCommand(Commands.activate, activateHandler);
 }

@@ -2,7 +2,7 @@
   "name": "Peacockier",
   "displayName": "Peacockier",
   "description": "Subtly change the workspace color of your workspace. Ideal when you have multiple VS Code instances and you want to quickly identify which is which.",
-  "version": "4.2.5",
+  "version": "4.2.6",
   "publisher": "FrederikKlein",
   "license": "SEE LICENSE IN LICENSE.md",
   "repository": {
@@ -54,6 +54,11 @@
         "category": "Colour"
       },
       {
+        "command": "peacock.fifth",
+        "title": "Fifth",
+        "category": "Colour"
+      },
+      {
         "command": "peacock.idle",
         "title": "Idle",
         "category": "Colour"
@@ -91,6 +96,10 @@
         },
         {
           "command": "peacock.fourth",
+          "when": "workspaceFolderCount != 0"
+        },
+        {
+          "command": "peacock.fifth",
           "when": "workspaceFolderCount != 0"
         },
         {
@@ -219,6 +228,10 @@
             {
               "name": "Fourth",
               "value": "#42b883"
+            },
+            {
+              "name": "Fifth",
+              "value": "#800020"
             },
             {
               "name": "Angular Red",

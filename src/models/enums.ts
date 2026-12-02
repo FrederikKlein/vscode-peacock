@@ -48,6 +48,7 @@ export enum Commands {
   colorToSecondary = 'peacock.second',
   colorToTertiary = 'peacock.third',
   colorToFourth = 'peacock.fourth',
+  colorToFifth = 'peacock.fifth',
   idle = 'peacock.idle',
   activate = 'peacock.activate',
 }

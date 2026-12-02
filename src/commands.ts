@@ -202,6 +202,11 @@ export async function changeColorToFourthHandler() {
   return State.extensionContext;
 }
 
+export async function changeColorToFifthHandler() {
+  await applyFavoriteByName(['Fifth', 'Quinary']);
+  return State.extensionContext;
+}
+
 export async function idleHandler() {
   // Derive the muddy color from the stored active (non-idle) base color so that
   // running "idle" repeatedly does not keep darkening an already-dimmed color.
@@ -230,7 +235,7 @@ export async function activateHandler() {
   const baseColor = getActiveBaseColorWorkspaceMemento();
   if (!baseColor) {
     notify(
-      'There is no active color to restore. Run Colour: Second, Third, or Fourth first.',
+      'There is no active color to restore. Run Colour: Second, Third, Fourth, or Fifth first.',
       true,
     );
     return State.extensionContext;
